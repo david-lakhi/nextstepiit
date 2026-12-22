@@ -1,0 +1,16 @@
+# Dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.tsbuildinfo
+
+# Local environment
+.env
+.env.*
+!.env.example
+.vercel/
+
+# Logs and macOS metadata
+*.log
+.DS_Store
