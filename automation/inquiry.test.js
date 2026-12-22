@@ -80,4 +80,11 @@ test("validate, persist, deduplicate and retry failed mail", async (t) => {
   assert.equal(rows[1][7], "Sent");
   assert.equal(mail.length, 1);
   assert.match(mail[0][2], /Python Development/);
+  const minimal = { Name: "Student", Phone: "9876543210" };
+  assert.equal(await inquiry({ ...req, body: minimal }, res), 200);
+  assert.equal(await inquiry({ ...req, body: { ...minimal, Email: "", Program: "" } }, res), 200);
+  assert.equal(rows.length, 3);
+  for (const key of ["Name", "Phone"]) {
+    assert.equal(await inquiry({ ...req, body: { ...minimal, [key]: "" } }, res), 400);
+  }
 });

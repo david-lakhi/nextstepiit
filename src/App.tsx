@@ -150,9 +150,9 @@ function Landing() {
                 <small>{time}</small>
                 <a
                   href={"#contact/" + programs.findIndex((p) => p[3] === name)}
-                  aria-label={"Inquire about " + name}
+                  aria-label={"Enquire about " + name}
                 >
-                  Inquire
+                  Enquire
                 </a>
               </div>
             </article>
@@ -201,16 +201,16 @@ function Choices({
     <fieldset>
       <legend>{title}</legend>
       <div className="options">
-        {options.map((value, i) => (
+        {[...options, ""].map((value, i) => (
           <label key={value}>
             <input
               type="radio"
               name={title}
               value={value}
-              defaultChecked={!i}
+              defaultChecked={!value}
             />
-            {mode && (i ? <Laptop /> : <MapPin />)}
-            {value}
+            {mode && value && (i ? <Laptop /> : <MapPin />)}
+            {value || "No preference"}
           </label>
         ))}
       </div>
@@ -218,9 +218,10 @@ function Choices({
   );
 }
 function Contact({ index }: { index: number }) {
-  const [status, setStatus] = useState<"ready" | "sending" | "saved" | "error">(
-    "ready",
-  );
+  const [program, setProgram] = useState<string>(programs[index]?.[3] ?? "");
+  const greeting = `Hello Next Step IIT! I'd like to enquire about ${program || "your courses"}. Could you share the fees, upcoming batches and free demo class details?`;
+  const whatsapp = (message: string) =>
+    `https://wa.me/${phone.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
 
   return (
     <>
@@ -236,127 +237,104 @@ function Contact({ index }: { index: number }) {
         </div>
       </section>
       <div className="wrap split contact">
-        {status === "saved" ? (
-          <section className="frame" role="status" style={{ padding: 32 }}>
-            <h4>Thank you!</h4>
+        <form
+          id="enquiry"
+          onSubmit={(event) => {
+            event.preventDefault();
+            const form = new FormData(event.currentTarget);
+            if (form.get("website")) return;
+            const details = Array.from(form, ([key, value]) => {
+              const text = value.toString().trim();
+              return text && key !== "Program" ? key + ": " + text : "";
+            }).filter(Boolean);
+            window.open(
+              whatsapp([greeting, "", ...details].join("\n")),
+              "_blank",
+              "noopener,noreferrer",
+            );
+            void fetch("/api/inquiry", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(Object.fromEntries(form)),
+              keepalive: true,
+            }).catch(() => console.warn("Could not record enquiry"));
+          }}
+        >
+          <input hidden name="website" tabIndex={-1} autoComplete="off" />
+          <div>
+            <h4>Student Enquiry Form</h4>
             <p>
-              Your demo request has been received. Our counselor will contact
-              you shortly.
+              Only full name and mobile number are required. All other details are optional.
             </p>
-            <a className="btn" href="#programs">
-              Browse programs
-            </a>
-          </section>
-        ) : (
-          <form
-            onSubmit={async (e) => {
-              e.preventDefault();
-              if (status === "sending") return;
-              const data = Object.fromEntries(new FormData(e.currentTarget));
-              setStatus("sending");
-              try {
-                const response = await fetch("/api/inquiry", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify(data),
-                  signal: AbortSignal.timeout(25000),
-                });
-                if (!response.ok || (await response.json()).saved !== true)
-                  throw Error();
-                setStatus("saved");
-              } catch {
-                setStatus("error");
-              }
-            }}
-          >
-            <input hidden name="website" tabIndex={-1} autoComplete="off" />
-            <div>
-              <h4>Student Inquiry Form</h4>
-              <p>
-                Share your details and preferred program. Our trainer team
-                responds within a few hours.
-              </p>
-            </div>
-            <div className="pair">
-              <label>
-                Full name
-                <input
-                  required
-                  name="Name"
-                  autoComplete="name"
-                  placeholder="e.g. Simranjeet Kaur"
-                  pattern=".*\S.*"
-                />
-              </label>
-              <label>
-                Phone / WhatsApp number
-                <input
-                  type="tel"
-                  required
-                  name="Phone"
-                  autoComplete="tel"
-                  pattern="[+]?[0-9]([ ]?[0-9]){9,11}"
-                  placeholder="+91 98765 43210"
-                />
-              </label>
-            </div>
+          </div>
+          <div className="pair">
             <label>
-              Email address
+              Full name *
               <input
-                type="email"
                 required
-                name="Email"
-                autoComplete="email"
-                placeholder="you@example.com"
+                name="Name"
+                autoComplete="name"
+                placeholder="e.g. Simranjeet Kaur"
+                pattern=".*\S.*"
               />
             </label>
             <label>
-              Program of interest
-              <select name="Program" defaultValue={programs[index]?.[3]}>
-                {programs.map(([, , , name, time]) => (
-                  <option key={name} value={name}>
-                    {name} — {time}
-                  </option>
-                ))}
-              </select>
+              Mobile number *
+              <input
+                type="tel"
+                required
+                name="Phone"
+                autoComplete="tel"
+                pattern="[+]?[0-9]([ ]?[0-9]){9,11}"
+                placeholder="+91 98765 43210"
+              />
             </label>
-            <Choices
-              title="Preferred learning mode"
-              mode
-              options={["Kharar, Mohali Classroom", "Online Live Classes"]}
+          </div>
+          <label>
+            Email address
+            <input
+              type="email"
+              name="Email"
+              autoComplete="email"
+              placeholder="you@example.com"
             />
-            <Choices
-              title="Preferred batch timing"
-              options={[
-                "Morning (9 AM – 12 PM)",
-                "Afternoon (12 PM – 4 PM)",
-                "Evening (4 PM – 7 PM)",
-                "Weekend Batch",
-              ]}
-            />
-            <div className="row submit">
-              {status === "error" ? (
-                <p role="alert">
-                  We couldn’t confirm your request. Please retry,{" "}
-                  <a href={call}>
-                    <u>call {phone}</u>
-                  </a>{" "}
-                  or{" "}
-                  <a href={"mailto:" + email}>
-                    <u>email admissions</u>
-                  </a>
-                  .
-                </p>
-              ) : (
-                <p>Small batches • Free demo session included</p>
-              )}
-              <button className="btn" disabled={status === "sending"}>
-                {status === "sending" ? "Sending…" : "Request Callback & Demo"}{" "}
-                <ArrowRight />
-              </button>
-            </div>
-          </form>
-        )}
+          </label>
+          <label>
+            Program of interest
+            <select
+              name="Program"
+              value={program}
+              onChange={(event) => setProgram(event.target.value)}
+            >
+              <option value="">Select a program</option>
+              {programs.map(([, , , name, time]) => (
+                <option key={name} value={name}>
+                  {name} — {time}
+                </option>
+              ))}
+            </select>
+          </label>
+          <Choices
+            title="Preferred learning mode"
+            mode
+            options={["Kharar, Mohali Classroom", "Online Live Classes"]}
+          />
+          <Choices
+            title="Preferred batch timing"
+            options={[
+              "Morning (9 AM – 12 PM)",
+              "Afternoon (12 PM – 4 PM)",
+              "Evening (4 PM – 7 PM)",
+              "Weekend Batch",
+            ]}
+          />
+          <div className="row submit">
+            <p>We’ll record your enquiry and open WhatsApp. Tap Send there to message us.</p>
+            <button className="btn" type="submit">
+              Enquire on WhatsApp <ArrowRight />
+            </button>
+          </div>
+        </form>
         <aside>
           <section className="orange">
             <h4>
@@ -371,7 +349,7 @@ function Contact({ index }: { index: number }) {
               <h3>
                 <a href={call}>{phone}</a>
               </h3>
-              <a href={"https://wa.me/" + phone.replace(/\D/g, "")}>
+              <a href={whatsapp(greeting)} target="_blank" rel="noopener noreferrer">
                 WhatsApp admissions
               </a>
               <hr />
@@ -401,7 +379,9 @@ export default function App() {
     return () => window.removeEventListener("hashchange", change);
   }, []);
   useEffect(() => {
-    if (hash === "#why" || hash === "#programs")
+    if (hash.startsWith("#contact/"))
+      document.getElementById("enquiry")?.scrollIntoView();
+    else if (hash === "#why" || hash === "#programs")
       document.getElementById(hash.slice(1))?.scrollIntoView();
     else window.scrollTo(0, 0);
   }, [hash]);
@@ -443,7 +423,7 @@ export default function App() {
       </header>
       <main>
         {contact ? (
-          <Contact key={hash} index={Number(hash.split("/")[1] || 0)} />
+          <Contact key={hash} index={Number(hash.split("/")[1] ?? -1)} />
         ) : (
           <Landing />
         )}

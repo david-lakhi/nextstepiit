@@ -15,21 +15,25 @@ export default async function inquiry(req, res) {
   if (
     !data ||
     data.website ||
-    fields.some(
-      (k) =>
-        typeof data[k] !== "string" ||
-        !data[k].trim() ||
-        data[k].length > 150 ||
-        /[\x00-\x1f]/.test(data[k]),
-    ) ||
+    fields.some((key) => {
+      const value = data[key];
+      const required = key === "Name" || key === "Phone";
+      if (value === undefined) return required;
+      return (
+        typeof value !== "string" ||
+        (required && !value.trim()) ||
+        value.length > 150 ||
+        /[\x00-\x1f]/.test(value)
+      );
+    }) ||
     !/^\+?\d{10,12}$/.test(data.Phone.replaceAll(" ", "")) ||
-    !/^\S+@[^@\s]+\.[^@\s]+$/.test(data.Email)
+    (data.Email && !/^\S+@[^@\s]+\.[^@\s]+$/.test(data.Email))
   )
     return res.status(400).end();
   const url = process.env.INQUIRY_URL,
     secret = process.env.INQUIRY_SECRET;
   if (!url || !secret) return res.status(503).end();
-  const values = fields.map((k) => data[k].trim());
+  const values = fields.map((k) => data[k]?.trim() ?? "");
   const id = createHash("sha256").update(JSON.stringify(values)).digest("hex");
   try {
     const response = await fetch(url, {
