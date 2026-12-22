@@ -1,3 +1,618 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@font-face {
+  font-family: Montserrat;
+  src: url(/montserrat-latin-wght-normal.woff2);
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: Manrope;
+  src: url(/manrope-latin-wght-normal.woff2);
+  font-weight: 200 800;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+:root {
+  --navy: #001057;
+  --edge: 1px solid #c4c5db;
+  --accent: #0056ed;
+  --soft: #dbe3ff;
+  --orange: #fa9000;
+}
+body {
+  background: #fbf9ff;
+  color: #1c1c25;
+  font:
+    550 14px/20px Manrope,
+    sans-serif;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.wrap {
+  max-width: 1280px;
+  margin: auto;
+  padding: 48px 24px;
+}
+.row,
+.actions,
+.filters,
+.brand,
+.btn,
+nav,
+.tel,
+.badge,
+.caption,
+li,
+h4,
+.options,
+.options label,
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.row {
+  justify-content: space-between;
+}
+header {
+  background: white;
+  border-bottom: var(--edge);
+  color: var(--navy);
+}
+header .wrap {
+  padding-block: 16px;
+}
+.brand,
+h1,
+h2,
+h3,
+h4 {
+  font-family: Montserrat, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.brand,
+h3 {
+  font-size: 20px;
+  line-height: 26px;
+}
+.brand b {
+  display: grid;
+  place-items: center;
+  background: #0053ce;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  font: 600 16px Manrope;
+}
+small,
+footer b,
+.tel {
+  font: 550 12px/16px Manrope;
+  letter-spacing: 0;
+  display: block;
+}
+nav {
+  gap: 32px;
+  font-weight: 800;
+  color: #454557;
+}
+nav a {
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+[aria-current] {
+  color: var(--navy);
+  border-color: var(--accent);
+}
+.tel {
+  display: flex;
+  margin-right: 10px;
+}
+.tel svg,
+li svg {
+  width: 15px;
+  height: 15px;
+}
+button,
+.options label,
+.bottom a,
+.btn {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border-radius: 40px;
+  border: var(--edge);
+  background: white;
+  font: 800 12px/16px Manrope;
+  color: inherit;
+}
+.btn,
+[aria-pressed="true"],
+.options label:has(:checked) {
+  background: var(--navy);
+  color: white;
+  border-color: transparent;
+}
+.btn {
+  padding: 11px 23px;
+  font-size: 14px;
+  line-height: 20px;
+}
+button:hover,
+.btn:hover,
+.options label:hover {
+  box-shadow: 0 0 0 2px #7194ef;
+  text-decoration: none;
+}
+.blue {
+  background: #102582;
+  color: white;
+}
+.split,
+footer > .wrap,
+.pair,
+.cards,
+#why ul {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: center;
+  gap: 32px;
+}
+.split {
+  grid-template-columns: calc((100% - 132px) * 7 / 12 + 64px) 1fr;
+}
+.hero p,
+.intro p {
+  font-size: 16px;
+  line-height: 24px;
+  max-width: 640px;
+}
+.badge,
+.orange {
+  background: var(--orange);
+  color: #191819;
+}
+.badge,
+.caption strong,
+article span {
+  width: fit-content;
+  border-radius: 30px;
+  padding: 4px 12px;
+  font-size: 12px;
+  line-height: 16px;
+}
+.hero .badge {
+  padding: 6px 16px;
+}
+h1 {
+  font-size: 48px;
+  line-height: 54px;
+  margin: 24px 0;
+}
+.actions {
+  margin-top: 24px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.white {
+  background: white;
+  color: var(--navy);
+}
+.frame,
+form,
+aside section,
+article,
+#why li {
+  background: white;
+  border: var(--edge);
+  border-radius: 24px;
+  padding: 24px;
+}
+.frame {
+  padding: 8px;
+}
+/* Use the two classroom photographs from the supplied design as a sprite. */
+.photo {
+  aspect-ratio: 477/288;
+  border-radius: 16px;
+  background: url(/training.png) 95.8% 5.8% / 270% auto no-repeat;
+}
+.caption {
+  background: #f5f3fb;
+  color: #191921;
+  margin-top: 8px;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 13px;
+}
+.caption strong,
+article .peach {
+  background: #ffddc3;
+  color: #321900;
+}
+.caption strong {
+  margin-left: auto;
+  white-space: nowrap;
+}
+li svg,
+.caption svg,
+article svg,
+aside small,
+aside div a:last-child {
+  color: var(--accent);
+}
+h2 {
+  font-size: 36px;
+  line-height: 42px;
+}
+h3,
+h4,
+#why h2 {
+  color: var(--navy);
+}
+h4 {
+  font-size: 24px;
+  line-height: 32px;
+}
+h2 + p,
+h4 + p,
+h3 + p {
+  margin-top: 4px;
+}
+.heading {
+  align-items: end;
+}
+.search {
+  width: 320px;
+  background: white;
+  border: var(--edge);
+  border-radius: 24px;
+  padding: 10px 14px;
+}
+.search input {
+  border: none;
+}
+input,
+select {
+  width: 100%;
+  font: 550 14px/20px Manrope;
+  background: white;
+  color: inherit;
+}
+.filters,
+.options {
+  flex-wrap: wrap;
+}
+.filters {
+  margin: 24px 0;
+}
+.cards {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+article {
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+}
+article span,
+.bottom a,
+fieldset:last-of-type label:has(:checked) {
+  background: var(--soft);
+  color: var(--navy);
+  border-color: transparent;
+}
+article .row > svg {
+  width: 23px;
+  height: 23px;
+}
+article h3,
+aside h3 {
+  margin-top: 4px;
+}
+ul {
+  display: grid;
+  gap: 4px;
+  margin: 16px 0;
+}
+li {
+  align-items: flex-start;
+  gap: 9px;
+  letter-spacing: -0.015em;
+}
+li svg {
+  margin-top: 3px;
+}
+.bottom {
+  margin-top: auto;
+  border-top: var(--edge);
+  padding-top: 8px;
+}
+.bottom a {
+  border: 0;
+}
+#why {
+  background: #f5f3fb;
+  border-top: var(--edge);
+}
+.reverse {
+  grid-template-columns: calc((100% - 132px) * 5 / 12 + 36px) 1fr;
+}
+.mentor {
+  aspect-ratio: 495/320;
+  border-radius: 24px;
+  background-size: 260% auto;
+  background-position: 3.4% 88.94%;
+}
+#why ul,
+.pair {
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 24px 0 0;
+}
+#why li {
+  padding: 17px;
+  border-radius: 16px;
+  font-size: 16px;
+  align-items: center;
+}
+#why svg,
+h4 svg {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+footer > .wrap {
+  grid-template-columns: 5fr 4fr 3fr;
+  align-items: start;
+}
+footer .brand {
+  margin-bottom: 8px;
+}
+footer b {
+  color: orange;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+footer .brand b {
+  margin: 0;
+  width: 36px;
+  height: 36px;
+}
+footer .row {
+  padding-block: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 16px;
+}
+.intro {
+  padding-block: 32px;
+}
+.intro h2 {
+  max-width: 620px;
+  margin: 8px 0;
+}
+.contact {
+  align-items: start;
+}
+form,
+aside {
+  display: grid;
+  gap: 24px;
+}
+form {
+  padding: 32px;
+}
+.pair {
+  margin: 0;
+}
+form label,
+legend {
+  display: block;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 800;
+}
+fieldset {
+  border: none;
+}
+legend {
+  margin-bottom: 4px;
+}
+form input:not([type="radio"]),
+select {
+  display: block;
+  border: var(--edge);
+  height: 42px;
+  border-radius: 8px;
+  margin-top: 4px;
+  padding: 0 16px;
+}
+.options input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+}
+.options label:focus-within {
+  outline: 2px solid var(--accent);
+}
+.submit {
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+aside .orange {
+  border: none;
+}
+aside h4 {
+  color: inherit;
+}
+aside section > div:not(.photo) {
+  background: white;
+  border-radius: 16px;
+  padding: 16px;
+  line-height: 24px;
+}
+aside .orange p {
+  margin: 16px 0;
+}
+hr {
+  border: 0;
+  border-top: var(--edge);
+  margin: 12px 0;
+}
+aside ul {
+  margin: 0;
+}
+aside .photo {
+  aspect-ratio: 444/176;
+  background-position: 95.8% 7.5%;
+  margin-bottom: 16px;
+}
+@media (max-width: 1100px) {
+  .tel {
+    display: none;
+  }
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+  .caption {
+    flex-wrap: wrap;
+  }
+  .split {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pair,
+  .contact {
+    grid-template-columns: 1fr;
+  }
+  aside {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+  nav {
+    gap: 14px;
+  }
+  h1 {
+    font-size: 40px;
+    line-height: 1.15;
+  }
+}
+@media (max-width: 900px) {
+  header .wrap,
+  .heading {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+  .split,
+  footer > .wrap,
+  aside {
+    grid-template-columns: 1fr;
+  }
+  .photo {
+    max-width: 100%;
+  }
+  .frame,
+  .mentor {
+    width: 100%;
+    max-width: 570px;
+    justify-self: center;
+  }
+  .search {
+    width: 100%;
+  }
+}
+@media (max-width: 680px) {
+  .wrap {
+    padding: 32px 16px;
+  }
+  .cards,
+  #why ul {
+    grid-template-columns: 1fr;
+  }
+  .brand {
+    font-size: 15px;
+  }
+  .brand small {
+    display: none;
+  }
+  .brand b {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+  .btn {
+    font-size: 12px;
+    padding: 10px 13px;
+  }
+  nav {
+    font-size: 11px;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  h1 {
+    font-size: 37px;
+  }
+  h2 {
+    font-size: 29px;
+    line-height: 1.15;
+  }
+  .actions {
+    gap: 8px;
+  }
+  .caption {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .caption strong {
+    margin: 0;
+  }
+  .filters button,
+  .options label {
+    padding: 7px 10px;
+  }
+  article,
+  form,
+  aside section {
+    padding: 18px;
+  }
+  .submit,
+  .heading,
+  footer .row {
+    align-items: start;
+    flex-direction: column;
+  }
+  header .wrap {
+    padding: 12px;
+  }
+  .badge {
+    font-size: 11px;
+  }
+  .hero .badge {
+    padding: 6px 9px;
+  }
+  .submit .btn {
+    width: 100%;
+  }
+}

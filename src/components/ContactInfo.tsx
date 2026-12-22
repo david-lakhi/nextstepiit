@@ -18,7 +18,7 @@ export const ContactInfo: React.FC = () => {
           <Phone className="h-6 w-6 text-blue-600 mt-1" />
           <div>
             <h4 className="font-semibold text-gray-900">Phone</h4>
-            <p className="text-gray-600">+91 8847024002</p>
+            <p className="text-gray-600">+91 84379 05128</p>
           </div>
         </div>
         

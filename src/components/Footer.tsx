@@ -47,7 +47,7 @@ export const Footer: React.FC<FooterProps> = ({ scrollToSection }) => {
               </div>
               <div className="flex items-center space-x-2">
                 <Phone className="h-5 w-5" />
-                <span>+91 8847024002</span>
+                <span>+91 84379 05128</span>
               </div>
               <div className="flex items-center space-x-2">
                 <Mail className="h-5 w-5" />
